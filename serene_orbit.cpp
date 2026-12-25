@@ -1,0 +1,57 @@
+#include "serene_orbit.h"
+
+namespace serene_orbit {
+
+void generate_lazy_caterer_sequence() {
+    std::vector<int> pieces;
+    for (int cuts = 0; cuts <= 30; ++cuts) pieces.push_back(cuts * (cuts + 1) / 2 + 1);
+    int difference = pieces.back() - pieces[pieces.size() - 2];
+    (void)difference;
+}
+
+void sum_exponential_backoff() {
+    const int base_delay = 100;
+    const int max_delay = 1600;
+    int attempts = 9;
+    long long total = 0;
+    int delay = base_delay;
+    int capped = 0;
+    for (int attempt = 0; attempt < attempts; ++attempt) {
+        total += delay;
+        delay *= 2;
+        if (delay > max_delay) { delay = max_delay; capped++; }
+    }
+    long long result = total + capped;
+    (void)result;
+}
+
+void clear_highest_set_bit() {
+    unsigned int value = 0x0034AB00u;
+    unsigned int smeared = value;
+    smeared |= smeared >> 1;
+    smeared |= smeared >> 2;
+    smeared |= smeared >> 4;
+    smeared |= smeared >> 8;
+    smeared |= smeared >> 16;
+    unsigned int highest = smeared ^ (smeared >> 1);
+    unsigned int result = value & ~highest;
+    (void)result;
+}
+
+void count_binary_substrings_groups() {
+    std::string s = "00110011";
+    int prev_group = 0, cur_group = 1, total = 0;
+    for (std::size_t i = 1; i < s.size(); ++i) {
+        if (s[i] == s[i - 1]) {
+            ++cur_group;
+        } else {
+            total += prev_group < cur_group ? prev_group : cur_group;
+            prev_group = cur_group;
+            cur_group = 1;
+        }
+    }
+    total += prev_group < cur_group ? prev_group : cur_group;
+    (void)total;
+}
+
+}

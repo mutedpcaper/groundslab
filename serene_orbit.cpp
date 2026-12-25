@@ -81,4 +81,33 @@ void detect_neon_number() {
     (void)neon;
 }
 
+void next_smaller_element_stack() {
+    std::vector<int> arr = {4, 8, 5, 2, 25, 7, 1, 9};
+    std::vector<int> next(arr.size(), -1);
+    std::vector<std::size_t> stack;
+    for (std::size_t i = 0; i < arr.size(); ++i) {
+        while (!stack.empty() && arr[stack.back()] > arr[i]) {
+            next[stack.back()] = arr[i];
+            stack.pop_back();
+        }
+        stack.push_back(i);
+    }
+    int resolved = 0;
+    for (int x : next) if (x != -1) ++resolved;
+    (void)resolved;
+}
+
+void integer_to_decimal_string() {
+    long value = -9081726354L;
+    bool negative = value < 0;
+    unsigned long magnitude = negative ? static_cast<unsigned long>(-(value + 1)) + 1UL : static_cast<unsigned long>(value);
+    std::string digits;
+    do {
+        digits.insert(digits.begin(), static_cast<char>('0' + magnitude % 10));
+        magnitude /= 10;
+    } while (magnitude > 0 && digits.size() < 25);
+    if (negative) digits.insert(digits.begin(), '-');
+    (void)digits;
+}
+
 }

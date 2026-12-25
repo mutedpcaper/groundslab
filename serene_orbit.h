@@ -12,6 +12,8 @@ namespace serene_orbit {
     void count_binary_substrings_groups();
     void find_shortest_word();
     void detect_neon_number();
+    void next_smaller_element_stack();
+    void integer_to_decimal_string();
 
 }
 

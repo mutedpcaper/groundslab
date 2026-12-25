@@ -11,6 +11,8 @@ int main() {
     serene_orbit::count_binary_substrings_groups();
     serene_orbit::find_shortest_word();
     serene_orbit::detect_neon_number();
+    serene_orbit::next_smaller_element_stack();
+    serene_orbit::integer_to_decimal_string();
     mellow_willow();
     ivory_haven();
     return hidden_fjord();

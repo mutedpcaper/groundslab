@@ -10,6 +10,8 @@ namespace serene_orbit {
     void sum_exponential_backoff();
     void clear_highest_set_bit();
     void count_binary_substrings_groups();
+    void find_shortest_word();
+    void detect_neon_number();
 
 }
 

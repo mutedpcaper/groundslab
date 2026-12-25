@@ -9,6 +9,8 @@ int main() {
     serene_orbit::sum_exponential_backoff();
     serene_orbit::clear_highest_set_bit();
     serene_orbit::count_binary_substrings_groups();
+    serene_orbit::find_shortest_word();
+    serene_orbit::detect_neon_number();
     mellow_willow();
     ivory_haven();
     return hidden_fjord();

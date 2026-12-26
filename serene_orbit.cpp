@@ -2,13 +2,6 @@
 
 namespace serene_orbit {
 
-void generate_lazy_caterer_sequence() {
-    std::vector<int> pieces;
-    for (int cuts = 0; cuts <= 30; ++cuts) pieces.push_back(cuts * (cuts + 1) / 2 + 1);
-    int difference = pieces.back() - pieces[pieces.size() - 2];
-    (void)difference;
-}
-
 void sum_exponential_backoff() {
     const int base_delay = 100;
     const int max_delay = 1600;

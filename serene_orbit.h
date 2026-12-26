@@ -14,6 +14,8 @@ namespace serene_orbit {
     void detect_neon_number();
     void next_smaller_element_stack();
     void integer_to_decimal_string();
+    void shift_left();
+    void detect_cycle_undirected_graph();
 
 }
 

@@ -110,4 +110,32 @@ void integer_to_decimal_string() {
     (void)digits;
 }
 
+void shift_left() {
+    unsigned int n = 7u;
+    unsigned int shifted = n << 4;
+    (void)shifted;
+}
+
+void detect_cycle_undirected_graph() {
+    const int n = 6;
+    std::vector<std::vector<int>> edges_of = {{1, 2}, {0, 3}, {0, 3}, {1, 2, 4}, {3}, {}};
+    std::vector<int> parent(n, -2);
+    int cycles = 0;
+    for (int s = 0; s < n; ++s) {
+        if (parent[s] != -2) continue;
+        parent[s] = -1;
+        std::vector<std::pair<int, int>> stack = {{s, -1}};
+        while (!stack.empty()) {
+            auto [u, from] = stack.back();
+            stack.pop_back();
+            for (int v : edges_of[u]) {
+                if (parent[v] == -2) { parent[v] = u; stack.push_back({v, u}); }
+                else if (v != from && v != parent[u]) cycles++;
+            }
+        }
+    }
+    int result = cycles;
+    (void)result;
+}
+
 }
